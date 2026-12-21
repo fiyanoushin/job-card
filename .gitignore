@@ -1,3 +1,10 @@
+# Secrets: every .env file, anywhere (examples stay tracked)
+.env
+.env.*
+!.env.example
+!.env.development
+.neon
+
 # Python
 __pycache__/
 *.pyc
@@ -7,6 +14,7 @@ backend/staticfiles/
 backend/media/
 
 # Node
+node_modules/
 frontend/node_modules/
 frontend/dist/
 frontend/.env*.local
