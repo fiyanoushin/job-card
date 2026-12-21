@@ -1,0 +1,36 @@
+# Render Blueprint: creates the Django backend as a free web service.
+# Values marked `sync: false` are asked for in the Render dashboard (never commit them).
+services:
+  - type: web
+    name: jobcard-api
+    runtime: python
+    plan: free
+    region: singapore            # closest Render region to India
+    rootDir: backend
+    buildCommand: ./build.sh
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    healthCheckPath: /api/health/
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true          # Render makes a random secret key
+      - key: DJANGO_TIME_ZONE
+        value: Asia/Kolkata
+      - key: JOB_CARD_PREFIX
+        value: JC
+      - key: DATABASE_URL            # from Neon: postgresql://...?sslmode=require
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS    # the Vercel URL, e.g. https://jobcard.vercel.app
+        sync: false
+      - key: SIGNUP_CODE             # optional shop code needed to sign up (recommended)
+        sync: false
+      - key: DJANGO_SUPERUSER_USERNAME  # optional: admin for /admin/ (complaint list)
+        sync: false
+      - key: DJANGO_SUPERUSER_EMAIL
+        sync: false
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false
